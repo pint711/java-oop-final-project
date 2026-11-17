@@ -10,7 +10,7 @@ public class Book extends Literature{
     // Attributes
     private int bookId;
     private String isbn;
-    private String title;
+    // private String title;
     private String author;
     private String genre;
     private String description;
