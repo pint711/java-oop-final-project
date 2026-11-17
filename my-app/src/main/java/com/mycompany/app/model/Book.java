@@ -1,7 +1,7 @@
 
 package com.mycompany.app.model;
 
-public class Book {
+public abstract class Book {
 
     // Attributes
     private int bookId;
@@ -21,6 +21,9 @@ public class Book {
         this.genre = genre;
         this.description = description;
     }
+
+    // Abstract method
+    public abstract String getFormat();
 
     // Getters
     public int getBookId() {
