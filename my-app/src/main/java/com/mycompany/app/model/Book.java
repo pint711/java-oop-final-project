@@ -1,7 +1,11 @@
-
 package com.mycompany.app.model;
 
-public class Book {
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Book extends Literature{
 
     // Attributes
     private int bookId;
@@ -21,6 +25,9 @@ public class Book {
         this.genre = genre;
         this.description = description;
     }
+
+    // Empty Constructor
+    public Book() {};
 
     // Getters
     public int getBookId() {
@@ -66,5 +73,32 @@ public class Book {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+
+    public void databaseCreate() {
+        String jdbcUrl = "jdbc:h2:~/testdb";
+        String username = "super_user";
+        String password = "super";
+
+        try (Connection conn = DriverManager.getConnection(jdbcUrl, username, password);
+            Statement stmt = conn.createStatement()) {
+
+            String sql = "CREATE TABLE IF NOT EXISTS Book (" +
+                            "id INT PRIMARY KEY AUTO_INCREMENT, " +
+                            "isbn VARCHAR(20) UNIQUE, " +
+                            "title VARCHAR(100), " +
+                            "author VARCHAR(100), " +
+                            "genre VARCHAR(100), " +
+                            "description VARCHAR(2000))";
+            stmt.execute(sql);
+
+            stmt.executeUpdate("INSERT INTO Book (title) VALUES ('test book')");
+            System.out.println("Database created and data inserted.");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 }
