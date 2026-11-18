@@ -13,15 +13,12 @@ Our application will store a user-entered catalog of titles, authors, and format
 Collection information will be obtained from the users. Additional information like covers may be retrieved from online databases/sources like openlibary.org.
 
 Sketch: 
+<img width="1080" height="760" alt="image" src="https://github.com/user-attachments/assets/0af9775c-a5ae-4aaf-961e-f3c9dec9e017" />
 
+---
 
-
-
-
-
-Library Management Project – Meeting Notes
-
-1. Project Overview
+## Library Management Project – Meeting Notes
+### 1. Project Overview
 
 Create a Java desktop application using Swing that allows users to:
 
@@ -39,67 +36,76 @@ Technologies:
 - JDBC – Database connectivity
 - GitHub – Collaboration/version control
 - VS Code – Code editor
+---
 
-2. Division of Responsibilities
+### 2. Division of Responsibilities
 
 Each person handles both the front end (GUI) and back end (Java/database) of their feature.
 
-Person 1 – User Accounts
-
-- Login and registration.
-- User authentication.
-- Store/retrieve user accounts.
-- Logout and current-user tracking.
-
-Person 2 – Book Catalog
+Person 1 – Book Catalog
 
 - Display available books.
 - Add, edit, and delete books.
 - Store book information in the database.
 
-Person 3 – Search and Book Details
+Person 2 – Search and Book Details
 
 - Search bar and search results.
 - Search by title, author, genre, etc.
 - Display individual book information.
 - Filters.
 
+Person 3 - Filter & Add book features
+
+- Filter option by genre, date, etc
+- Add book from results page to personal shelves
+
 Person 4 – Personal Shelves
 
 - Display personal collections.
-- Add/remove books.
+- remove books.
 - Organize by physical, ebook, and audiobook.
 - Retrieve collections based on logged-in user.
+---
 
-3. Database Structure
-
-Proposed initial tables:
-
-Users
-
-- user_id (Primary Key)
-- username
-- password_hash
+### 3. Database Structure
 
 Books
 
 - book_id (Primary Key)
+- isbn
 - title
 - author
 - genre
 - description
-
-UserBooks
-
-- user_book_id (Primary Key)
-- user_id (Foreign Key)
-- book_id (Foreign Key)
 - format
-- date_added
 
-The book catalog is shared, but each user has their own personal collection.
+PhysicalBookDetails
 
-4. Shared Java Project Structure
+- book_id (Primary Key and Foreign Key)
+- page_count
+- shelf_location
+- availability
+
+EBookDetails
+
+- book_id (Primary Key and Foreign Key)
+- file_format
+- file_size
+- download_url
+
+AudioBookDetails
+- book_id (Primary Key and Foreign Key)
+- narrator
+- duration
+- audio_url
+
+The Books table stores information shared by all book formats. The other tables store details specific to each format.
+
+H2 will store the information locally on the device. There will be no user accounts or separate personal collections.
+---
+
+### 4. Shared Java Project Structure
 
 Proposed packages:
 
@@ -111,7 +117,8 @@ Proposed packages:
 
 Everyone should use the same shared classes instead of creating separate versions.
 
-5. OOP Concepts
+---
+### 5. OOP Concepts
 
 Aim to demonstrate at least five concepts:
 
@@ -122,42 +129,15 @@ Aim to demonstrate at least five concepts:
 - Abstraction – Abstract Book class or interfaces.
 - Static – Shared methods or variables.
 
-6. GitHub Collaboration
-
-- Create one shared repository.
-- Each person works on their own branch.
-- Commit and push individual work.
-- Use pull requests to merge into main.
-- Test after merging features.
-
-Possible branches:
-
-- feature/login
-- feature/catalog
-- feature/search
-- feature/shelves
-
-7. Project Priorities
-
-Must-have features:
-
-- User registration and login.
-- Shared book catalog.
-- Search functionality.
-- Personal shelves.
-- Physical, ebook, and audiobook categories.
-- Logout.
-- H2 database persistence.
-
-Optional additions:
+---
+### Optional additions:
 
 - Book covers through Open Library API.
-- Genre filters.
-- Book descriptions.
 - GUI styling improvements.
 - Reading status or ratings.
 
-8. Questions to Discuss During Meeting
+
+### Questions to Discuss During Meeting
 
 1. Are we all agreeing on Java Swing, H2, and JDBC?
 2. Who is responsible for each feature?
