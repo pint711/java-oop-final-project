@@ -1,3 +1,14 @@
+```
+# compile
+mvn compile
+
+# run
+mvn exec:java -Dexec.mainClass="com.mycompany.app.App"
+
+# compile and run
+mvn compile exec:java -Dexec.mainClass="com.mycompany.app.App"
+```
+
 # java-oop-final-project
 Team: Team 8
 

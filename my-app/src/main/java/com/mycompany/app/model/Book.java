@@ -4,9 +4,9 @@ package com.mycompany.app.model;
 public abstract class Book {
 
     // Attributes
-    private int bookId;
+    private int bookId; // * to be inherited / come from a base class
     private String isbn;
-    private String title;
+    private String title;  // *
     private String author;
     private String genre;
     private String description;
