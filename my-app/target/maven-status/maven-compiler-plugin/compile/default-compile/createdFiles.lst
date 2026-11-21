@@ -1,0 +1,4 @@
+com\mycompany\app\model\Book.class
+com\mycompany\app\App.class
+com\mycompany\app\model\Physical.class
+com\mycompany\app\model\DatabaseManager.class
