@@ -16,18 +16,18 @@ public class App {
 
         System.out.println("testing out maven for this project");
 
-
-        String jdbcUrl = "jdbc:h2:~/testdb";
-        String username = "super_user";
-        String password = "super";
-
-        try (Connection conn = DriverManager.getConnection(jdbcUrl, username, password);
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery("SHOW TABLES")) {
-            while (rs.next()) {
-                System.out.println("Table: " + rs.getString(1));
-            }
+        Physical test1 = new Physical(
+            "159-481-726",
+            "Test Book 1",
+            "Arthur Author", "Fiction",
+            "this is a test physical book, the first one in its series",
+            500
+        );
+        try {
+            test1.saveToDatabase();
+            Physical.printTuples();
         } catch (SQLException e) {
+            System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
         }
     }

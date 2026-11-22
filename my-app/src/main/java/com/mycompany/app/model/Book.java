@@ -1,14 +1,15 @@
 package com.mycompany.app.model;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class Book extends Literature{
+public abstract class Book {
 
     // Attributes
-    private int bookId;
+    private int bookId; // should only be referenced for H2/database operations, not the user
     private String isbn;
     // private String title;
     private String author;
@@ -16,9 +17,9 @@ public class Book extends Literature{
     private String description;
 
     // Constructor
-    public Book(int bookId, String isbn, String title,
+    public Book(/*int bookId, */String isbn, String title,
                 String author, String genre, String description) {
-        this.bookId = bookId;
+        // this.bookId = bookId;
         this.isbn = isbn;
         this.title = title;
         this.author = author;
@@ -29,50 +30,57 @@ public class Book extends Literature{
     // Empty Constructor
     public Book() {};
 
+    // Database Methods
+    public int getBookId() {return this.bookId;}
+    public void setBookId(int x) {this.bookId = x;}
+
     // Getters
-    public int getBookId() {
-        return bookId;
-    }
-
-    public String getIsbn() {
-        return isbn;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getAuthor() {
-        return author;
-    }
-
-    public String getGenre() {
-        return genre;
-    }
-
-    public String getDescription() {
-        return description;
-    }
+    public String getIsbn() {return isbn;}
+    public String getTitle() {return title;}
+    public String getAuthor() {return author;}
+    public String getGenre() {return genre;}
+    public String getDescription() {return description;}
 
     // Setters
-    public void setIsbn(String isbn) {
-        this.isbn = isbn;
-    }
+    public void setIsbn(String isbn) {this.isbn = isbn;}
+    public void setTitle(String title) {this.title = title;}
+    public void setAuthor(String author) {this.author = author;}
+    public void setGenre(String genre) {this.genre = genre;}
+    public void setDescription(String description) {this.description = description;}
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    // Database Interaction
+    public int insertBookRow(Connection conn) throws SQLException {
+        String stmt = """
+            INSERT INTO books (isbn, title, author, genre, description, format)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """;
 
-    public void setAuthor(String author) {
-        this.author = author;
-    }
+        // create Books tuple entry based on constructor values of subclass
+        try (PreparedStatement pstmt = conn.prepareStatement(stmt, Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setString(1, this.isbn);
+            pstmt.setString(2, this.title);
+            pstmt.setString(3, this.author);
+            pstmt.setString(4, this.genre);
+            pstmt.setString(5, this.description);
+            pstmt.setString(6, getFormat());
 
-    public void setGenre(String genre) {
-        this.genre = genre;
-    }
+            int affectedT = pstmt.executeUpdate();
+            // sql statement failed to have effect
+            if (affectedT == 0) {
+                throw new SQLException("Inserting into books affected 0 rows.");
+            }
 
-    public void setDescription(String description) {
-        this.description = description;
+            try (ResultSet keys = pstmt.getGeneratedKeys()) {
+                if (keys.next()) {
+                    int generatedID = keys.getInt(1);
+                    setBookId(generatedID);
+                    return generatedID;
+                }
+
+                throw new SQLException("Failed to retrieve generated bookId");
+            }
+
+        }
     }
 
 
