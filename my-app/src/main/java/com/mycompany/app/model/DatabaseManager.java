@@ -46,17 +46,26 @@ public class DatabaseManager {
             CREATE TABLE IF NOT EXISTS audiobook (
                 book_id INT PRIMARY KEY,
                 length INT,
-                CONSTRAINT fk_ebook_book_book
+                CONSTRAINT fk_audiobook_book_book
                     FOREIGN KEY (book_id) REFERENCES book(book_id)
                     ON DELETE CASCADE
             )
+            """,
+            Ebook.class, """
+               CREATE TABLE IF NOT EXISTS ebook (
+                book_id INT PRIMARY KEY,
+                word_count INT,
+                CONSTRAINT fk_ebook_book_book
+                    FOREIGN KEY (book_id) REFERENCES book(book_id)
+                    ON DELETE CASCADE
+            ) 
             """
             /* repeat for other classes that inherit Book:
-            Ebook.class, """
-                CREATE TABLE IF NOT EXISTS ebook (
+            ###.class, """
+                CREATE TABLE IF NOT EXISTS ### (
                     book_id INT PRIMARY KEY,
                     ...
-                    CONSTRAINT KEY (book_id) REFERENCE book(book_id)
+                    CONSTRAINT KEY (book_id) REFERENCES book(book_id)
                     ON DELETE CASCADE
                 )
             ...

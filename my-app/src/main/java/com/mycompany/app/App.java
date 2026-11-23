@@ -86,5 +86,41 @@ public class App {
             System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
         }
+
+        // Ebook tuple test
+        Ebook teste1 = new Ebook(
+            "45-4444-56",
+            "Boring Book",
+            "Dylan Daniel",
+            "Non Fiction",
+            "\"Very boring\" - Every person that has read this book",
+            110453
+        );
+        Ebook teste2 = new Ebook(
+            "345-35231-100",
+            "Funny Book",
+            "Lila Wheelchair",
+            "Comedy Fiction",
+            "The main character gets into some CRAAAZY shenanigans",
+            33742
+        );
+        try {
+            // save to database
+            teste1.saveToDatabase();
+            teste2.saveToDatabase();
+            System.out.println("########## Ebook ##########");
+            Ebook.printTuples(); // print
+
+            // delete from database
+            teste1.deleteTuple();
+            teste2.deleteTuple();
+            System.out.println("########## Ebook ##########");
+            Ebook.printTuples(); // print
+        } catch (SQLException e) {
+            System.err.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+
     }
 }
