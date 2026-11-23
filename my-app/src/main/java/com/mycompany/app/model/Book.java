@@ -61,11 +61,11 @@ public abstract class Book {
 
     public int insertBookRow(Connection conn) throws SQLException {
         String stmt = """
-            INSERT INTO books (isbn, title, author, genre, description, format)
+            INSERT INTO book (isbn, title, author, genre, description, format)
             VALUES (?, ?, ?, ?, ?, ?)
         """;
 
-        // create Books tuple entry based on constructor values of subclass
+        // create Book tuple entry based on constructor values of subclass
         try (PreparedStatement pstmt = conn.prepareStatement(stmt, Statement.RETURN_GENERATED_KEYS)) {
             pstmt.setString(1, this.isbn);
             pstmt.setString(2, this.title);
@@ -77,7 +77,7 @@ public abstract class Book {
             int affectedT = pstmt.executeUpdate();
             // sql statement failed to have effect
             if (affectedT == 0) {
-                throw new SQLException("Inserting into books affected 0 rows.");
+                throw new SQLException("Inserting into book affected 0 rows.");
             }
 
             try (ResultSet keys = pstmt.getGeneratedKeys()) {

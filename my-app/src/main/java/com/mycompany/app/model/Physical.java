@@ -38,7 +38,7 @@ public class Physical extends Book {
             SELECT b.isbn, b.title, b.author, b.genre, b.description, b.format,
                 p.page_count
             FROM physical p
-            INNER JOIN books b ON p.book_id = b.book_id
+            INNER JOIN book b ON p.book_id = b.book_id
             ORDER BY p.book_id
         """;
 
@@ -61,9 +61,7 @@ public class Physical extends Book {
                     );
                 }
             }
-
         if (empty) {System.out.println("Table 'physical' is empty.");}
-
     }
 
     @Override
@@ -121,7 +119,7 @@ public class Physical extends Book {
             WHERE book_id = ?
         """;
         String book_stmt = """
-            DELETE FROM books
+            DELETE FROM book
             WHERE book_id = ?
         """;
 
@@ -141,7 +139,7 @@ public class Physical extends Book {
                     pstmt.setInt(1, id);
                     int affectedPhysical = pstmt.executeUpdate();
                     if (affectedPhysical == 0) {
-                        throw new SQLException("Deleteing from books affected 0 rows for book_id " + id);
+                        throw new SQLException("Deleteing from book affected 0 rows for book_id " + id);
                     }
                 }
                 conn.commit();
