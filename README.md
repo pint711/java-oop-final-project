@@ -1,11 +1,17 @@
+compile
 ```
-# compile
-mvn compile
+mvn compile 
+# or
+mvn clean compile
+```
 
-# run
+run
+```
 mvn exec:java -Dexec.mainClass="com.mycompany.app.App"
+```
 
-# run and compile
+run and compile
+```
 mvn compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
 # or
 mvn clean compile exec:java "-Dexec.mainClass=com.mycompany.app.App"

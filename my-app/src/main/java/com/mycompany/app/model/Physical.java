@@ -62,11 +62,11 @@ public class Physical extends Book {
                 }
             }
 
-        if (empty) {System.out.println("Table is empty.");}
+        if (empty) {System.out.println("Table 'physical' is empty.");}
 
     }
 
-
+    @Override
     // create physical tuple entry
     public void saveToDatabase() throws SQLException {
         String stmt = """
@@ -109,5 +109,55 @@ public class Physical extends Book {
         }
     }
 
+    @Override
+    // deletes tuple from the database
+    public void deleteTuple() throws SQLException {
 
+        int id = super.getBookId();
+        if (id <= 0) {throw new SQLException("Invalid ID. ID cannot be less than 1");}
+
+        String physical_stmt = """
+            DELETE FROM physical
+            WHERE book_id = ?
+        """;
+        String book_stmt = """
+            DELETE FROM books
+            WHERE book_id = ?
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection(Physical.class)) {
+            boolean previousAutoCommit = conn.getAutoCommit();
+            conn.setAutoCommit(false);
+
+            try {
+                try (PreparedStatement pstmt = conn.prepareStatement(physical_stmt)) {
+                    pstmt.setInt(1, id);
+                    int affectedPhysical = pstmt.executeUpdate();
+                    if (affectedPhysical == 0) {
+                        throw new SQLException("Deleteing from physical affected 0 rows for book_id " + id);
+                    }
+                }
+                try (PreparedStatement pstmt = conn.prepareStatement(book_stmt)) {
+                    pstmt.setInt(1, id);
+                    int affectedPhysical = pstmt.executeUpdate();
+                    if (affectedPhysical == 0) {
+                        throw new SQLException("Deleteing from books affected 0 rows for book_id " + id);
+                    }
+                }
+                conn.commit();
+        // rollback transcation if fails
+        } catch (SQLException e) {
+            try {
+                conn.rollback();
+            } catch (SQLException rollbackEx) {
+                e.addSuppressed(rollbackEx);
+            }
+            throw e;
+            } finally {
+                try {
+                    conn.setAutoCommit(previousAutoCommit);
+                } catch (SQLException ignored) {}
+            }
+        }
+    }
 }

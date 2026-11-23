@@ -34,7 +34,7 @@ public abstract class Book {
     // Abstract method
     public abstract String getFormat();
 
-    // Database Methods
+    // Database Methods ---------------------------
     public int getBookId() {return this.bookId;}
     public void setBookId(int x) {this.bookId = x;}
 
@@ -52,7 +52,13 @@ public abstract class Book {
     public void setGenre(String genre) {this.genre = genre;}
     public void setDescription(String description) {this.description = description;}
 
-    // Database Interaction
+    // Database Interaction ---------------------------
+
+    // abstract methods, force implementation
+    // public abstract void printTuples() throws SQLException;
+    public abstract void saveToDatabase() throws SQLException;
+    public abstract void deleteTuple() throws SQLException;
+
     public int insertBookRow(Connection conn) throws SQLException {
         String stmt = """
             INSERT INTO books (isbn, title, author, genre, description, format)
@@ -86,7 +92,6 @@ public abstract class Book {
 
         }
     }
-
 
     public void databaseCreate() {
         String jdbcUrl = "jdbc:h2:~/testdb";
