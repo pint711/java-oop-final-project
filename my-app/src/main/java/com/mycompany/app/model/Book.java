@@ -55,9 +55,9 @@ public abstract class Book {
     // Database Interaction ---------------------------
 
     // abstract methods, force implementation
-    // public abstract void printTuples() throws SQLException;
     public abstract void saveToDatabase() throws SQLException;
     public abstract void deleteTuple() throws SQLException;
+    public abstract void printTuple() throws SQLException;
 
     public int insertBookRow(Connection conn) throws SQLException {
         String stmt = """

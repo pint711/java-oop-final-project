@@ -29,9 +29,40 @@ public class Physical extends Book {
 
     // Database Interaction
 
+    @Override
+    public void printTuple() throws SQLException {
+        String stmt = """
+            SELECT b.isbn, b.title, b.author, b.genre, b.description, b.format,
+            p.page_count
+            FROM physical p
+            JOIN book b ON b.book_id = p.book_id
+            WHERE p.book_id = ?
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection(Physical.class);
+            PreparedStatement pstmt = conn.prepareStatement(stmt)) {
+
+            pstmt.setInt(1, getBookId());
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    System.out.println(
+                        "ISBN: " + rs.getString("isbn")
+                        + " | Title: " + rs.getString("title")
+                        + " | Author: " + rs.getString("author")
+                        + " | Genre: " + rs.getString("genre")
+                        + " | Format: " + rs.getString("format")
+                        + " | Page Count: " + rs.getInt("page_count")
+                        + " | Description: " + rs.getString("description")
+                    );
+                }
+            }
+        }
+    }
+
     // view all tuples in the 'physical' table
     // later have return Strings/list of Strings
-    public static void printTuples() throws SQLException {
+    public static void printAllTuples() throws SQLException {
         String stmt = """
             SELECT b.isbn, b.title, b.author, b.genre, b.description, b.format,
                 p.page_count

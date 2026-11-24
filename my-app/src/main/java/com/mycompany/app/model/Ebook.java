@@ -27,7 +27,38 @@ public class Ebook extends Book {
 
     // Database Interaction
 
-    public static void printTuples() throws SQLException {
+    @Override
+    public void printTuple() throws SQLException {
+        String stmt = """
+            SELECT b.isbn, b.title, b.author, b.genre, b.description, b.format,
+            e.word_count
+            FROM ebook e
+            JOIN book b ON b.book_id = e.book_id
+            WHERE e.book_id = ?
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection(Ebook.class);
+            PreparedStatement pstmt = conn.prepareStatement(stmt)) {
+
+            pstmt.setInt(1, getBookId());
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    System.out.println(
+                        "ISBN: " + rs.getString("isbn")
+                        + " | Title: " + rs.getString("title")
+                        + " | Author: " + rs.getString("author")
+                        + " | Genre: " + rs.getString("genre")
+                        + " | Format: " + rs.getString("format")
+                        + " | Word Count: " + rs.getInt("word_count")
+                        + " | Description: " + rs.getString("description")
+                    );
+                }
+            }
+        }
+    }
+
+    public static void printAllTuples() throws SQLException {
         String stmt = """
             SELECT b.isbn, b.title, b.author, b.genre, b.description, b.format,
                 e.word_count

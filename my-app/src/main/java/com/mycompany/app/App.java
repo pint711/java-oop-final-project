@@ -40,14 +40,18 @@ public class App {
             test2.saveToDatabase();
             test3.saveToDatabase();
             System.out.println("########## Physical ##########");
-            Physical.printTuples(); // print
+            // print
+            test1.printTuple();
+            test2.printTuple();
+            test3.printTuple();
 
             // delete from database
             test1.deleteTuple();
             test2.deleteTuple();
             test3.deleteTuple();
             System.out.println("########## Physical ##########");
-            Physical.printTuples(); // print
+            // print table (should see empty)
+            Physical.printAllTuples();
         } catch (SQLException e) {
             System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
@@ -75,13 +79,16 @@ public class App {
             testa1.saveToDatabase();
             testa2.saveToDatabase();
             System.out.println("########## Audiobook ##########");
-            Audiobook.printTuples(); // print
+            // print
+            testa1.printTuple();
+            testa2.printTuple();
 
             // delete from database
             testa1.deleteTuple();
             testa2.deleteTuple();
             System.out.println("########## Audiobook ##########");
-            Audiobook.printTuples(); // print
+            // print table (should see empty)
+            Audiobook.printAllTuples();
         } catch (SQLException e) {
             System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
@@ -109,13 +116,16 @@ public class App {
             teste1.saveToDatabase();
             teste2.saveToDatabase();
             System.out.println("########## Ebook ##########");
-            Ebook.printTuples(); // print
+            // print
+            teste1.printTuple();
+            teste2.printTuple();
 
             // delete from database
             teste1.deleteTuple();
             teste2.deleteTuple();
             System.out.println("########## Ebook ##########");
-            Ebook.printTuples(); // print
+            // print table (should see empty)
+            Ebook.printAllTuples();
         } catch (SQLException e) {
             System.err.println("Error: " + e.getMessage());
             e.printStackTrace();

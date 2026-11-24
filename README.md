@@ -13,7 +13,9 @@ mvn exec:java -Dexec.mainClass="com.mycompany.app.App"
 run and compile
 ```
 mvn compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
-# or
+```
+- or
+```
 mvn clean compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
 ```
 # java-oop-final-project
