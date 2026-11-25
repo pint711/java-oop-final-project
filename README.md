@@ -18,6 +18,11 @@ mvn compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
 ```
 mvn clean compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
 ```
+test
+```
+mvn test
+```
+
 # java-oop-final-project
 Team: Team 8
 

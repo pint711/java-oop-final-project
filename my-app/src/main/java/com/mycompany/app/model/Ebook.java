@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Ebook extends Book {
-    private int word_count; // seconds
+    private int word_count;
 
     public Ebook(String isbn, String title, String author,
             String genre, String description, int word_count) {
@@ -152,7 +152,7 @@ public class Ebook extends Book {
                     pstmt.setInt(1, id);
                     int affectedEbook = pstmt.executeUpdate();
                     if (affectedEbook == 0) {
-                        throw new SQLException("Deleteing from book affected 0 rows for book_id " + id);
+                        throw new SQLException("`Deleting from book affected 0 rows for book_id " + id);
                     }
                 }
             conn.commit();
