@@ -1,26 +1,39 @@
-package com.mycompany;
+
+package com.mycompany.app.ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.net.URL;
 
 public class MainFrame extends JFrame {
 
     public MainFrame() {
 
         // Set up the main window
-        setTitle("Library Management");
+        setTitle("Kollekt");
         setSize(800, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-
-        // Use BorderLayout to organize the window
         setLayout(new BorderLayout());
 
-        // Create a title
-        JLabel title = new JLabel("Library Management System");
-        title.setHorizontalAlignment(SwingConstants.CENTER);
+        // Load the application logo
+        JLabel title = new JLabel("Kollekt", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 24));
 
+        URL logoURL = getClass().getResource("/images/Kollekt_logo.png");
+
+        if (logoURL != null) {
+            ImageIcon logo = new ImageIcon(logoURL);
+
+            Image scaledLogo = logo.getImage().getScaledInstance(
+                260, -1, Image.SCALE_SMOOTH
+            );
+
+            title.setIcon(new ImageIcon(scaledLogo));
+            title.setText("");
+        }
+
+        title.setBorder(BorderFactory.createEmptyBorder(15, 0, 15, 0));
         add(title, BorderLayout.NORTH);
 
         // Create a panel for navigation buttons
@@ -41,7 +54,7 @@ public class MainFrame extends JFrame {
 
         // Create the main content area
         JLabel welcomeLabel = new JLabel(
-            "Welcome to your Library!",
+            "Welcome to Kollekt!",
             SwingConstants.CENTER
         );
 
@@ -58,13 +71,6 @@ public class MainFrame extends JFrame {
 
         collectionButton.addActionListener(e -> {
             welcomeLabel.setText("My Collection - Coming Soon");
-        });
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            MainFrame window = new MainFrame();
-            window.setVisible(true);
         });
     }
 }
