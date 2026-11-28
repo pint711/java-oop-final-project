@@ -23,6 +23,20 @@ test
 mvn test
 ```
 
+## Running the Kollekt GUI
+
+Requirements: Java 17 and Apache Maven.
+
+From the root directory of the repository, run:
+
+```bash
+cd my-app
+mvn compile
+java -cp target/classes com.mycompany.app.ui.StartWindow
+```
+
+This launches the Kollekt graphical user interface.
+
 # java-oop-final-project
 Team: Team 8
 
