@@ -31,6 +31,16 @@ public class DatabaseManager {
         )
         """;
 
+    // Ada here: I added this one to built the list of books for the user's personal collection. I kind of just copied what you had above and then used AI for the rest, could you check to see if this works?
+    private static final String PERSONAL_COLLECTION_TABLE_DDL = """
+        CREATE TABLE IF NOT EXISTS personal_collection (
+            book_id INT PRIMARY KEY,
+            CONSTRAINT fk_personal_collection_book
+                FOREIGN KEY (book_id) REFERENCES book(book_id)
+                ON DELETE CASCADE
+        )
+        """;
+
     // maps each Book subclass to its 1-to-1 child table
     private static final Map<Class<? extends Book>, String> SUBCLASS_TABLE_DDL = Map.of(
         Physical.class, """
@@ -108,6 +118,7 @@ public class DatabaseManager {
             // create parent table first if not exitsts
             if (!bookTableReady) {
                 stmt.execute(BOOK_TABLE_DDL);
+                stmt.execute(PERSONAL_COLLECTION_TABLE_DDL);
                 bookTableReady = true;
             }
 
