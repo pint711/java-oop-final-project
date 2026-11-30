@@ -1,3 +1,42 @@
+compile
+```
+mvn compile 
+# or
+mvn clean compile
+```
+
+run
+```
+mvn exec:java -Dexec.mainClass="com.mycompany.app.App"
+```
+
+run and compile
+```
+mvn compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
+```
+- or
+```
+mvn clean compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
+```
+test
+```
+mvn test
+```
+
+## Running the Kollekt GUI
+
+Requirements: Java 17 and Apache Maven.
+
+From the root directory of the repository, run:
+
+```bash
+cd my-app
+mvn compile
+java -cp target/classes com.mycompany.app.ui.StartWindow
+```
+
+This launches the Kollekt graphical user interface.
+
 # java-oop-final-project
 Team: Team 8
 

@@ -1,0 +1,7 @@
+# database
+my-app/data/
+data/
+
+# target
+target/
+my-app/target/
