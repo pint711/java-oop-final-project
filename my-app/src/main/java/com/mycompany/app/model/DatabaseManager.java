@@ -109,7 +109,6 @@ public class DatabaseManager {
             // create parent table first if not exitsts
             if (!bookTableReady) {
                 stmt.execute(BOOK_TABLE_DDL);
-                stmt.execute(PERSONAL_COLLECTION_TABLE_DDL);
                 bookTableReady = true;
             }
 
