@@ -7,70 +7,202 @@ import java.net.URL;
 
 public class MainFrame extends JFrame {
 
+    private final CardLayout cardLayout = new CardLayout();
+    private final JPanel contentPanel = new JPanel(cardLayout);
+
+    private JButton bookshelfButton;
+    private JButton searchButton;
+    private JButton addBookButton;
+
     public MainFrame() {
 
-        // Set up the main window
+        // Main window settings
         setTitle("Kollekt");
-        setSize(800, 500);
+        setSize(1000, 650);
+        setMinimumSize(new Dimension(800, 500));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // Load the application logo
-        JLabel title = new JLabel("Kollekt", SwingConstants.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 24));
+        // Create the sidebar
+        add(createSidebar(), BorderLayout.WEST);
 
-        URL logoURL = getClass().getResource("/images/Kollekt_logo.png");
+        // Create the application pages
+        contentPanel.setBackground(Theme.BACKGROUND);
+
+        contentPanel.add(
+             new BookshelfPanel(),
+            "bookshelf"
+        );
+
+        contentPanel.add(
+            createPage("Search Catalog",
+                "Search for books by title, author or ISBN."),
+            "search"
+        );
+
+        contentPanel.add(
+            createPage("Add Book",
+                "Add a new book to your personal collection."),
+            "add"
+        );
+
+        add(contentPanel, BorderLayout.CENTER);
+
+        // Open the bookshelf by default
+        showPage("bookshelf", bookshelfButton);
+    }
+
+    private JPanel createSidebar() {
+
+        JPanel sidebar = new JPanel();
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        sidebar.setBackground(Theme.SIDEBAR);
+        sidebar.setPreferredSize(new Dimension(230, 0));
+
+        sidebar.setBorder(
+            BorderFactory.createEmptyBorder(25, 15, 20, 15)
+        );
+
+        // Load the original Kollekt logo
+        JLabel logoLabel = new JLabel("Kollekt");
+        logoLabel.setFont(new Font("Serif", Font.BOLD, 28));
+        logoLabel.setForeground(Theme.TEXT);
+        logoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        URL logoURL = getClass().getResource(
+            "/images/Kollekt_logo.png"
+        );
 
         if (logoURL != null) {
             ImageIcon logo = new ImageIcon(logoURL);
 
             Image scaledLogo = logo.getImage().getScaledInstance(
-                260, -1, Image.SCALE_SMOOTH
+                190, -1, Image.SCALE_SMOOTH
             );
 
-            title.setIcon(new ImageIcon(scaledLogo));
-            title.setText("");
+            logoLabel.setIcon(new ImageIcon(scaledLogo));
+            logoLabel.setText("");
         }
 
-        title.setBorder(BorderFactory.createEmptyBorder(15, 0, 15, 0));
-        add(title, BorderLayout.NORTH);
+        sidebar.add(logoLabel);
+        sidebar.add(Box.createVerticalStrut(35));
 
-        // Create a panel for navigation buttons
-        JPanel navigationPanel = new JPanel();
-        navigationPanel.setLayout(new GridLayout(3, 1, 10, 10));
+        // Navigation buttons
+        bookshelfButton = createNavButton("My Bookshelf");
+        searchButton = createNavButton("Search Catalog");
+        addBookButton = createNavButton("Add Book");
 
-        // Create buttons
-        JButton catalogButton = new JButton("Book Catalog");
-        JButton searchButton = new JButton("Search Books");
-        JButton collectionButton = new JButton("My Collection");
+        sidebar.add(bookshelfButton);
+        sidebar.add(Box.createVerticalStrut(10));
 
-        // Add buttons to navigation panel
-        navigationPanel.add(catalogButton);
-        navigationPanel.add(searchButton);
-        navigationPanel.add(collectionButton);
+        sidebar.add(searchButton);
+        sidebar.add(Box.createVerticalStrut(10));
 
-        add(navigationPanel, BorderLayout.WEST);
+        sidebar.add(addBookButton);
 
-        // Create the main content area
-        JLabel welcomeLabel = new JLabel(
-            "Welcome to Kollekt!",
-            SwingConstants.CENTER
+        // Navigation actions
+        bookshelfButton.addActionListener(e ->
+            showPage("bookshelf", bookshelfButton)
         );
 
-        add(welcomeLabel, BorderLayout.CENTER);
+        searchButton.addActionListener(e ->
+            showPage("search", searchButton)
+        );
 
-        // Add button actions
-        catalogButton.addActionListener(e -> {
-            welcomeLabel.setText("Book Catalog - Coming Soon");
-        });
+        addBookButton.addActionListener(e ->
+            showPage("add", addBookButton)
+        );
 
-        searchButton.addActionListener(e -> {
-            welcomeLabel.setText("Search Books - Coming Soon");
-        });
+        // Push footer to the bottom
+        sidebar.add(Box.createVerticalGlue());
 
-        collectionButton.addActionListener(e -> {
-            welcomeLabel.setText("My Collection - Coming Soon");
-        });
+        JLabel footer = new JLabel("Your personal bookshelf");
+        footer.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        footer.setForeground(Theme.TEXT);
+        footer.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        sidebar.add(footer);
+
+        return sidebar;
+    }
+
+    private JButton createNavButton(String text) {
+
+        JButton button = new JButton(text);
+
+        button.setFont(new Font("SansSerif", Font.BOLD, 15));
+        button.setForeground(Theme.TEXT);
+        button.setBackground(Theme.SIDEBAR);
+
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(false);
+        button.setOpaque(true);
+
+        button.setHorizontalAlignment(SwingConstants.LEFT);
+
+        button.setBorder(
+            BorderFactory.createEmptyBorder(12, 15, 12, 15)
+        );
+
+        button.setMaximumSize(
+            new Dimension(Integer.MAX_VALUE, 48)
+        );
+
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        button.setCursor(
+            Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+        );
+
+        return button;
+    }
+
+    private JPanel createPage(String heading, String message) {
+
+        JPanel page = new JPanel(new BorderLayout(0, 20));
+        page.setBackground(Theme.BACKGROUND);
+
+        page.setBorder(
+            BorderFactory.createEmptyBorder(30, 35, 30, 35)
+        );
+
+        // Page heading
+        JLabel title = new JLabel(heading);
+        title.setFont(new Font("SansSerif", Font.BOLD, 30));
+        title.setForeground(Theme.TEXT);
+
+        page.add(title, BorderLayout.NORTH);
+
+        // Temporary page content
+        JPanel placeholder = new JPanel(new GridBagLayout());
+        placeholder.setBackground(Theme.CARD);
+
+        JLabel messageLabel = new JLabel(message);
+        messageLabel.setFont(
+            new Font("SansSerif", Font.PLAIN, 15)
+        );
+        messageLabel.setForeground(Theme.TEXT);
+
+        placeholder.add(messageLabel);
+
+        page.add(placeholder, BorderLayout.CENTER);
+
+        return page;
+    }
+
+    private void showPage(String page, JButton selectedButton) {
+
+        // Switch the displayed page
+        cardLayout.show(contentPanel, page);
+
+        // Reset navigation colors
+        bookshelfButton.setBackground(Theme.SIDEBAR);
+        searchButton.setBackground(Theme.SIDEBAR);
+        addBookButton.setBackground(Theme.SIDEBAR);
+
+        // Highlight the selected page
+        selectedButton.setBackground(Theme.SELECTED);
     }
 }
