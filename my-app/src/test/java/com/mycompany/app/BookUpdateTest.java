@@ -69,26 +69,19 @@ class BookUpdateTest {
 
                     assertTrue(rs.next());
 
-                    assertEquals("UPDATE-TEST-002",
-                                 rs.getString("isbn"));
+                    assertEquals("UPDATE-TEST-002", rs.getString("isbn"));
 
-                    assertEquals("Updated Title",
-                                 rs.getString("title"));
+                    assertEquals("Updated Title", rs.getString("title"));
 
-                    assertEquals("Updated Author",
-                                 rs.getString("author"));
+                    assertEquals("Updated Author", rs.getString("author"));
 
-                    assertEquals("Adventure",
-                                 rs.getString("genre"));
+                    assertEquals("Adventure", rs.getString("genre"));
 
-                    assertEquals("Updated Description",
-                                 rs.getString("description"));
+                    assertEquals("Updated Description", rs.getString("description"));
 
-                    assertEquals("Physical",
-                                 rs.getString("format"));
+                    assertEquals("Physical", rs.getString("format"));
 
-                    assertEquals(450,
-                                 rs.getInt("page_count"));
+                    assertEquals(450, rs.getInt("page_count"));
 
                     assertEquals(originalId, book.getBookId());
 
@@ -154,26 +147,19 @@ class BookUpdateTest {
 
                     assertTrue(rs.next());
 
-                    assertEquals("EBOOK-UPDATE-002",
-                                 rs.getString("isbn"));
+                    assertEquals("EBOOK-UPDATE-002", rs.getString("isbn"));
 
-                    assertEquals("Updated Ebook",
-                                 rs.getString("title"));
+                    assertEquals("Updated Ebook", rs.getString("title"));
 
-                    assertEquals("Updated Author",
-                                 rs.getString("author"));
+                    assertEquals("Updated Author", rs.getString("author"));
 
-                    assertEquals("Adventure",
-                                 rs.getString("genre"));
+                    assertEquals("Adventure", rs.getString("genre"));
 
-                    assertEquals("Updated Description",
-                                 rs.getString("description"));
+                    assertEquals("Updated Description", rs.getString("description"));
 
-                    assertEquals("Ebook",
-                                 rs.getString("format"));
+                    assertEquals("Ebook", rs.getString("format"));
 
-                    assertEquals(75000,
-                                 rs.getInt("word_count"));
+                    assertEquals(75000, rs.getInt("word_count"));
 
                     assertEquals(originalId, book.getBookId());
 
@@ -237,26 +223,19 @@ class BookUpdateTest {
 
                     assertTrue(rs.next());
 
-                    assertEquals("AUDIO-UPDATE-002",
-                                 rs.getString("isbn"));
+                    assertEquals("AUDIO-UPDATE-002", rs.getString("isbn"));
 
-                    assertEquals("Updated Audiobook",
-                                 rs.getString("title"));
+                    assertEquals("Updated Audiobook", rs.getString("title"));
 
-                    assertEquals("Updated Author",
-                                 rs.getString("author"));
+                    assertEquals("Updated Author", rs.getString("author"));
 
-                    assertEquals("Adventure",
-                                 rs.getString("genre"));
+                    assertEquals("Adventure", rs.getString("genre"));
 
-                    assertEquals("Updated Description",
-                                 rs.getString("description"));
+                    assertEquals("Updated Description", rs.getString("description"));
 
-                    assertEquals("Audiobook",
-                                 rs.getString("format"));
+                    assertEquals("Audiobook", rs.getString("format"));
 
-                    assertEquals(7200,
-                                 rs.getInt("length"));
+                    assertEquals(7200, rs.getInt("length"));
 
                     assertEquals(originalId, book.getBookId());
 
@@ -379,23 +358,17 @@ class BookUpdateTest {
 
                         assertTrue(rs.next());
 
-                        assertEquals("Second Book",
-                                     rs.getString("title"));
+                        assertEquals("Second Book", rs.getString("title"));
 
-                        assertEquals("Second Author",
-                                     rs.getString("author"));
+                        assertEquals("Second Author", rs.getString("author"));
 
-                        assertEquals("ISOLATION-002",
-                                     rs.getString("isbn"));
+                        assertEquals("ISOLATION-002", rs.getString("isbn"));
 
-                        assertEquals("Adventure",
-                                     rs.getString("genre"));
+                        assertEquals("Adventure", rs.getString("genre"));
 
-                        assertEquals("Second Description",
-                                     rs.getString("description"));
+                        assertEquals("Second Description", rs.getString("description"));
 
-                        assertEquals(500,
-                                     rs.getInt("page_count"));
+                        assertEquals(500, rs.getInt("page_count"));
                     }
                 }
 
