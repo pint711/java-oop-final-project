@@ -35,6 +35,11 @@ mvn compile
 java -cp target/classes com.mycompany.app.ui.StartWindow
 ```
 
+You may get a Database Error when using java -cp so instead:
+```
+mvn exec:java "-Dexec.mainClass=com.mycompany.app.ui.StartWindow"
+```
+
 This launches the Kollekt graphical user interface.
 
 # java-oop-final-project
