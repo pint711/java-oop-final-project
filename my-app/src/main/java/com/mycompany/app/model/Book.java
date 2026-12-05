@@ -56,6 +56,7 @@ public abstract class Book {
 
     // abstract methods, force implementation
     public abstract void saveToDatabase() throws SQLException;
+    public abstract void updateTuple() throws SQLException;
     public abstract void deleteTuple() throws SQLException;
     public abstract void printTuple() throws SQLException;
 
@@ -92,6 +93,46 @@ public abstract class Book {
 
         }
     }
+
+
+    // Update the common attributes of an existing book
+    protected void updateBookRow(Connection conn) throws SQLException {
+
+        int id = getBookId();
+
+        if (id <= 0) {
+            throw new SQLException("Invalid ID. ID cannot be less than 1");
+        }
+
+        String stmt = """
+            UPDATE book
+            SET isbn = ?,
+                title = ?,
+                author = ?,
+                genre = ?,
+                description = ?
+            WHERE book_id = ?
+        """;
+
+        try (PreparedStatement pstmt = conn.prepareStatement(stmt)) {
+
+            pstmt.setString(1, this.isbn);
+            pstmt.setString(2, this.title);
+            pstmt.setString(3, this.author);
+            pstmt.setString(4, this.genre);
+            pstmt.setString(5, this.description);
+            pstmt.setInt(6, id);
+
+            int affectedT = pstmt.executeUpdate();
+
+            if (affectedT != 1) {
+                throw new SQLException(
+                    "Updating book failed for book_id " + id
+                );
+            }
+        }
+    }
+
 
     public void databaseCreate() {
         String jdbcUrl = "jdbc:h2:~/testdb";
