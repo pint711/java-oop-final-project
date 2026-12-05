@@ -19,5 +19,6 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         cache: maven
-    - name: Build with Maven
-      run: mvn -B verify --file pom.xml
+        cache-dependency-path: my-app/pom.xml
+    - name: Build and run integration tests with Maven
+      run: mvn -B verify --file my-app/pom.xml
