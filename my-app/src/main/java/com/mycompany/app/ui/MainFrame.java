@@ -9,6 +9,7 @@ public class MainFrame extends JFrame {
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel contentPanel = new JPanel(cardLayout);
+    private final BookshelfPanel bookshelfPanel = new BookshelfPanel();
 
     private JButton bookshelfButton;
     private JButton searchButton;
@@ -31,7 +32,7 @@ public class MainFrame extends JFrame {
         contentPanel.setBackground(Theme.BACKGROUND);
 
         contentPanel.add(
-             new BookshelfPanel(),
+            bookshelfPanel,
             "bookshelf"
         );
 
@@ -42,8 +43,10 @@ public class MainFrame extends JFrame {
         );
 
         contentPanel.add(
-            createPage("Add Book",
-                "Add a new book to your personal collection."),
+            new AddBookPanel(() -> {
+                bookshelfPanel.refreshBooks();
+                showPage("bookshelf", bookshelfButton);
+             }),
             "add"
         );
 
