@@ -1,4 +1,3 @@
-
 package com.mycompany.app.ui;
 
 import com.mycompany.app.model.Book;
@@ -9,8 +8,11 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.sql.SQLException;
+import java.util.function.Consumer;
 
 public class BookshelfPanel extends JPanel {
+
+    private final Consumer<Book> onEdit;
 
     private final JPanel booksPanel = new JPanel();
 
@@ -35,6 +37,11 @@ public class BookshelfPanel extends JPanel {
     private int selectedFilter = 0;
 
     public BookshelfPanel() {
+        this(null);
+    }
+
+    public BookshelfPanel(Consumer<Book> onEdit) {
+        this.onEdit = onEdit;
 
         setLayout(new BorderLayout(0, 15));
         setBackground(Theme.BACKGROUND);
@@ -340,7 +347,7 @@ public class BookshelfPanel extends JPanel {
 
             if (matchesFilter(book)) {
 
-                BookCard card = new BookCard(book);
+                BookCard card = new BookCard(book, onEdit);
 
                 booksPanel.add(card);
                 booksPanel.add(Box.createVerticalStrut(12));

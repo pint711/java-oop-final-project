@@ -1,6 +1,6 @@
-
 package com.mycompany.app.ui;
 
+import com.mycompany.app.model.Book;
 import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
@@ -9,6 +9,9 @@ public class MainFrame extends JFrame {
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel contentPanel = new JPanel(cardLayout);
+
+    private final BookshelfPanel bookshelfPanel;
+    private final EditBookPanel editBookPanel;
 
     private JButton bookshelfButton;
     private JButton searchButton;
@@ -30,8 +33,15 @@ public class MainFrame extends JFrame {
         // Create the application pages
         contentPanel.setBackground(Theme.BACKGROUND);
 
+        bookshelfPanel = new BookshelfPanel(this::openEditPage);
+        editBookPanel = new EditBookPanel(
+            this::finishEdit,
+            () -> showPage("bookshelf", bookshelfButton)
+        );
+        contentPanel.add(editBookPanel, "edit");
+
         contentPanel.add(
-             new BookshelfPanel(),
+            bookshelfPanel,
             "bookshelf"
         );
 
@@ -50,6 +60,16 @@ public class MainFrame extends JFrame {
         add(contentPanel, BorderLayout.CENTER);
 
         // Open the bookshelf by default
+        showPage("bookshelf", bookshelfButton);
+    }
+
+    private void openEditPage(Book book) {
+        editBookPanel.loadBook(book);
+        showPage("edit", bookshelfButton);
+    }
+
+    private void finishEdit() {
+        bookshelfPanel.refreshBooks();
         showPage("bookshelf", bookshelfButton);
     }
 
