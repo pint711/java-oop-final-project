@@ -9,7 +9,6 @@ public class MainFrame extends JFrame {
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel contentPanel = new JPanel(cardLayout);
-    private final BookshelfPanel bookshelfPanel = new BookshelfPanel();
 
     private final BookshelfPanel bookshelfPanel;
     private final EditBookPanel editBookPanel;
