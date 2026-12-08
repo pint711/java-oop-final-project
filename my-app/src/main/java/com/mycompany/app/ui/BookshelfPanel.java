@@ -161,6 +161,49 @@ public class BookshelfPanel extends JPanel {
         }
     }
 
+    // Confirm and delete the selected book from H2
+    private void deleteBook(Book book) {
+
+        Object[] options = {"Delete", "Cancel"};
+
+        int choice = JOptionPane.showOptionDialog(
+            this,
+            "Are you sure you want to delete \"" + book.getTitle()
+                + "\" from your bookshelf?\nThis action cannot be undone.",
+            "Confirm Deletion",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE,
+            null,
+            options,
+            options[1]
+        );
+
+        if (choice != 0) {
+            return;
+        }
+
+        try {
+            book.deleteTuple();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Unable to delete the book.\n" + e.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        refreshBooks();
+
+        JOptionPane.showMessageDialog(
+            this,
+            "\"" + book.getTitle() + "\" was deleted from your bookshelf.",
+            "Book Deleted",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
     // Count each book format
     private void updateStatistics() {
 
@@ -347,7 +390,7 @@ public class BookshelfPanel extends JPanel {
 
             if (matchesFilter(book)) {
 
-                BookCard card = new BookCard(book, onEdit);
+                BookCard card = new BookCard(book, onEdit, this::deleteBook);
 
                 booksPanel.add(card);
                 booksPanel.add(Box.createVerticalStrut(12));

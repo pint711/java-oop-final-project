@@ -25,6 +25,11 @@ public class BookCard extends JPanel {
     }
 
     public BookCard(Book book, Consumer<Book> onEdit) {
+        this(book, onEdit, null);
+    }
+
+    public BookCard(Book book, Consumer<Book> onEdit,
+                    Consumer<Book> onDelete) {
 
         setLayout(new BorderLayout(18, 0));
         setOpaque(false);
@@ -94,6 +99,19 @@ public class BookCard extends JPanel {
             editButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             editButton.addActionListener(e -> onEdit.accept(book));
             actions.add(editButton);
+        }
+        if (onDelete != null) {
+            JButton deleteButton = new JButton("Delete");
+            deleteButton.setFont(new Font("SansSerif", Font.BOLD, 12));
+            deleteButton.setForeground(new Color(152, 63, 54));
+            deleteButton.setBackground(new Color(241, 212, 208));
+            deleteButton.setFocusPainted(false);
+            deleteButton.setContentAreaFilled(false);
+            deleteButton.setOpaque(true);
+            deleteButton.setBorder(new EmptyBorder(5, 10, 5, 10));
+            deleteButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            deleteButton.addActionListener(e -> onDelete.accept(book));
+            actions.add(deleteButton);
         }
         titleRow.add(actions, BorderLayout.EAST);
 
