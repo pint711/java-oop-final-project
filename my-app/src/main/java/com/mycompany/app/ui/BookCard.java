@@ -1,4 +1,3 @@
-
 package com.mycompany.app.ui;
 
 import com.mycompany.app.model.Book;
@@ -9,6 +8,7 @@ import com.mycompany.app.model.Audiobook;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.util.function.Consumer;
 
 public class BookCard extends JPanel {
 
@@ -21,6 +21,10 @@ public class BookCard extends JPanel {
     private static final Color ORANGE = Theme.AUDIOBOOK;
 
     public BookCard(Book book) {
+        this(book, null);
+    }
+
+    public BookCard(Book book, Consumer<Book> onEdit) {
 
         setLayout(new BorderLayout(18, 0));
         setOpaque(false);
@@ -75,7 +79,23 @@ public class BookCard extends JPanel {
         format.setBorder(new EmptyBorder(5, 10, 5, 10));
 
         titleRow.add(title, BorderLayout.CENTER);
-        titleRow.add(format, BorderLayout.EAST);
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        actions.setOpaque(false);
+        actions.add(format);
+        if (onEdit != null) {
+            JButton editButton = new JButton("Edit");
+            editButton.setFont(new Font("SansSerif", Font.BOLD, 12));
+            editButton.setForeground(TEXT);
+            editButton.setBackground(Theme.SIDEBAR);
+            editButton.setFocusPainted(false);
+            editButton.setContentAreaFilled(false);
+            editButton.setOpaque(true);
+            editButton.setBorder(new EmptyBorder(5, 10, 5, 10));
+            editButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            editButton.addActionListener(e -> onEdit.accept(book));
+            actions.add(editButton);
+        }
+        titleRow.add(actions, BorderLayout.EAST);
 
         information.add(titleRow);
         information.add(Box.createVerticalStrut(4));
