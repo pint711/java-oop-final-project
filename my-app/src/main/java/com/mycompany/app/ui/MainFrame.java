@@ -12,6 +12,7 @@ public class MainFrame extends JFrame {
 
     private final BookshelfPanel bookshelfPanel;
     private final EditBookPanel editBookPanel;
+    private final SearchCatalogPanel searchCatalogPanel;
 
     private JButton bookshelfButton;
     private JButton searchButton;
@@ -45,11 +46,8 @@ public class MainFrame extends JFrame {
             "bookshelf"
         );
 
-        contentPanel.add(
-            createPage("Search Catalog",
-                "Search for books by title, author or ISBN."),
-            "search"
-        );
+        searchCatalogPanel = new SearchCatalogPanel();
+        contentPanel.add(searchCatalogPanel, "search");
 
         contentPanel.add(
             new AddBookPanel(() -> {
@@ -218,6 +216,10 @@ public class MainFrame extends JFrame {
 
         // Switch the displayed page
         cardLayout.show(contentPanel, page);
+
+        if ("search".equals(page)) {
+            searchCatalogPanel.refreshResults();
+        }
 
         // Reset navigation colors
         bookshelfButton.setBackground(Theme.SIDEBAR);
