@@ -551,8 +551,35 @@ public class AddBookPanel extends JPanel {
         JButton saveButton = createButton("Add to Bookshelf",Theme.ACCENT);
 
         clearButton.addActionListener(e -> clearForm());
-        lookupButton.addActionListener(e -> lookupByIsbn(lookupButton));
         saveButton.addActionListener(e -> saveBook());
+
+
+        lookupButton.addActionListener(e -> ISBNLookup.lookup(
+            this,
+            isbnField,
+            () -> selectedFormat,
+            lookupButton,
+            fetched -> {
+                if (fetched.getTitle() != null && !fetched.getTitle().isBlank()) {
+                    titleField.setText(fetched.getTitle());
+                }
+                if (fetched.getAuthor() != null && !fetched.getAuthor().isBlank()) {
+                    authorField.setText(fetched.getAuthor());
+                }
+                if (fetched.getGenre() != null && !fetched.getGenre().isBlank()) {
+                    genreField.setText(fetched.getGenre());
+                }
+                if (fetched.getDescription() != null && !fetched.getDescription().isBlank()) {
+                    descriptionField.setText(fetched.getDescription());
+                }
+                if (fetched instanceof Physical physical && physical.getPageCount() > 0) {
+                    formatField.setText(Integer.toString(physical.getPageCount()));
+                } else if (fetched instanceof Ebook ebook && ebook.getWord_count() > 0) {
+                    formatField.setText(Integer.toString(ebook.getWord_count()));
+                }
+            }
+        )
+    );
 
         panel.add(clearButton);
         panel.add(lookupButton);
@@ -810,78 +837,5 @@ public class AddBookPanel extends JPanel {
         updateFormatField();
 
         titleField.requestFocusInWindow();
-    }
-
-    // --------------------------------------------------
-    // OpenLibrary information retrieval
-    // --------------------------------------------------
-    private void lookupByIsbn(JButton lookupButton) {
-        String rawIsbn = isbnField.getText().trim();
-        if (rawIsbn.isEmpty()) {
-            isbnField.requestFocusInWindow();
-            JOptionPane.showMessageDialog(
-                this,
-                "Please enter an ISBN first.",
-                "Missing ISBN",
-                JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-
-        lookupButton.setEnabled(false);
-
-        new SwingWorker<Book, Void>() {
-            @Override
-            protected Book doInBackground() throws Exception {
-                Book tempBook = switch (selectedFormat) {
-                    case "Ebook" -> new Ebook(rawIsbn, "", "", "", "", 0);
-                    case "Audiobook" -> new Audiobook(rawIsbn, "", "", "", "", 0);
-                    default -> new Physical(rawIsbn, "", "", "", "", 0);
-                };
-                UpdateOnline.create(tempBook);
-                return tempBook;
-            }
-
-            @Override
-            protected void done() {
-                try {
-                    Book fetched = get();
-                    if (fetched.getTitle() != null && !fetched.getTitle().isBlank()) {
-                        titleField.setText(fetched.getTitle());
-                    }
-                    if (fetched.getAuthor() != null && !fetched.getAuthor().isBlank()) {
-                        authorField.setText(fetched.getAuthor());
-                    }
-                    if (fetched.getGenre() != null && !fetched.getGenre().isBlank()) {
-                        genreField.setText(fetched.getGenre());
-                    }
-                    if (fetched.getDescription() != null && !fetched.getDescription().isBlank()) {
-                        descriptionField.setText(fetched.getDescription());
-                    }
-                    if (fetched instanceof Physical physical && physical.getPageCount() > 0) {
-                        formatField.setText(Integer.toString(physical.getPageCount()));
-                    } else if (fetched instanceof Ebook ebook && ebook.getWord_count() > 0) {
-                        formatField.setText(Integer.toString(ebook.getWord_count()));
-                    }
-                } catch (Exception ex) {
-                    Throwable cause = ex.getCause() != null ? ex.getCause() : ex;
-                    JOptionPane.showMessageDialog(
-                        AddBookPanel.this,
-                        "Could not fetch book details:\n" + cause.getMessage(),
-                        "Lookup Failed",
-                        JOptionPane.WARNING_MESSAGE
-                    );
-                } finally {
-                    lookupButton.setEnabled(true);
-                }
-
-                JOptionPane.showMessageDialog(
-                    AddBookPanel.this,
-                    "Make sure the ISBN# corresponds with the format of your book's type before adding to collection.",
-                    "Verify Type",
-                    JOptionPane.INFORMATION_MESSAGE
-                );
-            }
-        }.execute();
     }
 }

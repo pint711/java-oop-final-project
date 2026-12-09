@@ -461,25 +461,42 @@ public class EditBookPanel extends JPanel {
 
         panel.setBackground(Theme.BACKGROUND);
 
-        JButton cancelButton = createButton(
-            "Cancel",
-            Theme.SIDEBAR
+        JButton cancelButton = createButton("Cancel",Theme.SIDEBAR);
+        JButton lookupButton = createButton("Lookup ISBN", Theme.SIDEBAR);
+        JButton saveButton = createButton("Save Changes", Theme.ACCENT);
+
+        cancelButton.addActionListener(e -> cancelEdit());
+
+        lookupButton.addActionListener(e -> ISBNLookup.lookup(
+            this,
+            isbnField,
+            () -> originalBook != null ? originalBook.getFormat() : "Physical",
+            lookupButton,
+            fetched -> {
+                if (fetched.getTitle() != null && !fetched.getTitle().isBlank()) {
+                    titleField.setText(fetched.getTitle());
+                }
+                if (fetched.getAuthor() != null && !fetched.getAuthor().isBlank()) {
+                    authorField.setText(fetched.getAuthor());
+                }
+                if (fetched.getGenre() != null && !fetched.getGenre().isBlank()) {
+                    genreField.setText(fetched.getGenre());
+                }
+                if (fetched.getDescription() != null && !fetched.getDescription().isBlank()) {
+                    descriptionField.setText(fetched.getDescription());
+                }
+                if (fetched instanceof Physical physical && physical.getPageCount() > 0) {
+                    formatField.setText(Integer.toString(physical.getPageCount()));
+                } else if (fetched instanceof Ebook ebook && ebook.getWord_count() > 0) {
+                        formatField.setText(Integer.toString(ebook.getWord_count()));
+                }
+            })
         );
 
-        JButton saveButton = createButton(
-            "Save Changes",
-            Theme.ACCENT
-        );
-
-        cancelButton.addActionListener(
-            e -> cancelEdit()
-        );
-
-        saveButton.addActionListener(
-            e -> saveChanges()
-        );
+        saveButton.addActionListener(e -> saveChanges());
 
         panel.add(cancelButton);
+        panel.add(lookupButton);
         panel.add(saveButton);
 
         return panel;
