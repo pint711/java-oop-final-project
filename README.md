@@ -22,7 +22,18 @@ test
 ```
 mvn test
 ```
+### ISBN Lookups to use
+__Physical__
+Harry Potter and the Sorcerer's Stone by J. K. Rowling
+`9780545582889`
 
+__Ebook__
+Project Hail Mary by Andy Weir
+`0593135210`
+
+__AudioBook__
+Outlander by Diana Gabaldon
+`1440788510`
 ## Running the Kollekt GUI
 
 Requirements: Java 17 and Apache Maven.
