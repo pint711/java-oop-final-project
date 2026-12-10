@@ -5,6 +5,7 @@ import com.mycompany.app.model.Book;
 import com.mycompany.app.model.Physical;
 import com.mycompany.app.model.Ebook;
 import com.mycompany.app.model.Audiobook;
+import com.mycompany.app.model.UpdateOnline;
 
 import javax.swing.*;
 import java.awt.*;
@@ -545,25 +546,43 @@ public class AddBookPanel extends JPanel {
 
         panel.setBackground(Theme.BACKGROUND);
 
-        JButton clearButton = createButton(
-            "Clear",
-            Theme.SIDEBAR
-        );
+        JButton clearButton = createButton("Clear",Theme.SIDEBAR);
+        JButton lookupButton = createButton("Lookup ISBN", Theme.SIDEBAR);
+        JButton saveButton = createButton("Add to Bookshelf",Theme.ACCENT);
 
-        JButton saveButton = createButton(
-            "Add to Bookshelf",
-            Theme.ACCENT
-        );
+        clearButton.addActionListener(e -> clearForm());
+        saveButton.addActionListener(e -> saveBook());
 
-        clearButton.addActionListener(
-            e -> clearForm()
-        );
 
-        saveButton.addActionListener(
-            e -> saveBook()
-        );
+        lookupButton.addActionListener(e -> ISBNLookup.lookup(
+            this,
+            isbnField,
+            () -> selectedFormat,
+            lookupButton,
+            fetched -> {
+                if (fetched.getTitle() != null && !fetched.getTitle().isBlank()) {
+                    titleField.setText(fetched.getTitle());
+                }
+                if (fetched.getAuthor() != null && !fetched.getAuthor().isBlank()) {
+                    authorField.setText(fetched.getAuthor());
+                }
+                if (fetched.getGenre() != null && !fetched.getGenre().isBlank()) {
+                    genreField.setText(fetched.getGenre());
+                }
+                if (fetched.getDescription() != null && !fetched.getDescription().isBlank()) {
+                    descriptionField.setText(fetched.getDescription());
+                }
+                if (fetched instanceof Physical physical && physical.getPageCount() > 0) {
+                    formatField.setText(Integer.toString(physical.getPageCount()));
+                } else if (fetched instanceof Ebook ebook && ebook.getWord_count() > 0) {
+                    formatField.setText(Integer.toString(ebook.getWord_count()));
+                }
+            }
+        )
+    );
 
         panel.add(clearButton);
+        panel.add(lookupButton);
         panel.add(saveButton);
 
         return panel;
