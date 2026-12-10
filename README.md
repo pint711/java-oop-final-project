@@ -1,3 +1,4 @@
+# Running and Compiling
 compile
 ```
 mvn compile 
@@ -22,7 +23,22 @@ test
 ```
 mvn test
 ```
+### Package
+```
+mvn clean package
+```
+### ISBN Lookups to use
+__Physical__
+Harry Potter and the Sorcerer's Stone by J. K. Rowling
+`9780545582889`
 
+__Ebook__
+Project Hail Mary by Andy Weir
+`0593135210`
+
+__AudioBook__
+Outlander by Diana Gabaldon
+`1440788510`
 ## Running the Kollekt GUI
 
 Requirements: Java 17 and Apache Maven.
@@ -35,7 +51,14 @@ mvn compile
 java -cp target/classes com.mycompany.app.ui.StartWindow
 ```
 
+You may get a Database Error when using java -cp so instead:
+```
+mvn exec:java "-Dexec.mainClass=com.mycompany.app.ui.StartWindow"
+```
+
 This launches the Kollekt graphical user interface.
+
+Harry Potter ISBN for openLibrary GUI: 9780545582889
 
 # java-oop-final-project
 Team: Team 8
@@ -176,16 +199,3 @@ Aim to demonstrate at least five concepts:
 - Reading status or ratings.
 
 
-### Questions to Discuss During Meeting
-
-1. Are we all agreeing on Java Swing, H2, and JDBC?
-2. Who is responsible for each feature?
-3. Are we agreeing on the three initial database tables?
-4. What shared Java classes will everyone use?
-5. Who will coordinate the main GUI and integration?
-6. Are we using separate GitHub branches?
-7. What features are absolutely required?
-8. When should everyone have their first working feature?
-9. When should we meet again to integrate and test?
-
-Main goal: Leave the meeting with assigned responsibilities, an agreed project structure, and a clear starting point for development.

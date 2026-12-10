@@ -137,6 +137,71 @@ public class Physical extends Book {
     }
 
     @Override
+    // Update an existing physical book in the database
+    public void updateTuple() throws SQLException {
+
+        int id = getBookId();
+
+        if (id <= 0) {
+            throw new SQLException("Invalid ID. ID cannot be less than 1");
+        }
+
+        String stmt = """
+            UPDATE physical
+            SET page_count = ?
+            WHERE book_id = ?
+        """;
+
+        try (Connection conn =
+                DatabaseManager.getConnection(Physical.class)) {
+
+            boolean previousAutoCommit = conn.getAutoCommit();
+            conn.setAutoCommit(false);
+
+            try {
+
+                // Update common book attributes
+                updateBookRow(conn);
+
+                // Update physical book attributes
+                try (PreparedStatement pstmt =
+                        conn.prepareStatement(stmt)) {
+
+                    pstmt.setInt(1, this.pageCount);
+                    pstmt.setInt(2, id);
+
+                    int affectedT = pstmt.executeUpdate();
+
+                    if (affectedT != 1) {
+                        throw new SQLException(
+                            "Updating physical failed for book_id " + id
+                        );
+                    }
+                }
+
+                conn.commit();
+
+            } catch (SQLException e) {
+
+                try {
+                    conn.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
+
+                throw e;
+
+            } finally {
+
+                try {
+                    conn.setAutoCommit(previousAutoCommit);
+                } catch (SQLException ignored) {}
+            }
+        }
+    }
+
+
+    @Override
     // deletes tuple from the database
     public void deleteTuple() throws SQLException {
 

@@ -3,5 +3,6 @@ my-app/data/
 data/
 
 # target
-target/
-my-app/target/
+my-app/target/**
+!my-app/target/dist/
+!my-app/target/dist/**
