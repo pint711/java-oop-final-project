@@ -9,7 +9,7 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
     - uses: actions/checkout@v4
@@ -20,5 +20,12 @@ jobs:
         distribution: 'temurin'
         cache: maven
         cache-dependency-path: my-app/pom.xml
+
     - name: Build and run integration tests with Maven
-      run: mvn -B verify --file my-app/pom.xml
+      run: mvn -B clean verify --file my-app/pom.xml
+
+    - name: Upload Kollekt app executable
+      uses: actions/upload-artifact@v4
+      with:
+        name: Kollekt-Windows
+        path: my-app/target/dist/Kollekt/
