@@ -1,3 +1,4 @@
+# Running and Compiling
 compile
 ```
 mvn compile 
@@ -21,6 +22,10 @@ mvn clean compile exec:java "-Dexec.mainClass=com.mycompany.app.App"
 test
 ```
 mvn test
+```
+### Package
+```
+mvn clean package
 ```
 ### ISBN Lookups to use
 __Physical__
