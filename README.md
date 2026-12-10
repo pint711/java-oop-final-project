@@ -42,6 +42,8 @@ mvn exec:java "-Dexec.mainClass=com.mycompany.app.ui.StartWindow"
 
 This launches the Kollekt graphical user interface.
 
+Harry Potter ISBN for openLibrary GUI: 9780545582889
+
 # java-oop-final-project
 Team: Team 8
 
