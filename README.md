@@ -199,16 +199,3 @@ Aim to demonstrate at least five concepts:
 - Reading status or ratings.
 
 
-### Questions to Discuss During Meeting
-
-1. Are we all agreeing on Java Swing, H2, and JDBC?
-2. Who is responsible for each feature?
-3. Are we agreeing on the three initial database tables?
-4. What shared Java classes will everyone use?
-5. Who will coordinate the main GUI and integration?
-6. Are we using separate GitHub branches?
-7. What features are absolutely required?
-8. When should everyone have their first working feature?
-9. When should we meet again to integrate and test?
-
-Main goal: Leave the meeting with assigned responsibilities, an agreed project structure, and a clear starting point for development.
